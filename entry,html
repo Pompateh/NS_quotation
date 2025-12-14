@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- VỊ TRÍ 1: Đổi tên hiển thị trên Tab Trình Duyệt ở đây -->
+    <title>NEWStalgia | Báo Giá & Quy Trình</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Updated Fonts: Oswald (Headers - Safe for VN) & Inter (Body - Readable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        zine: {
+                            bg: '#F5F5F0',      // Màu kem giấy báo
+                            orange: '#FF3D00',  // Màu cam chủ đạo
+                            black: '#121212',   // Đen
+                            gray: '#E0E0E0'     // Xám
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                        mono: ['Inter', 'sans-serif'], 
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Global Reset */
+        body {
+            background-color: #F5F5F0;
+            color: #121212;
+            font-size: 14px;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, .font-display {
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Brutalist Borders */
+        .border-brutal {
+            border: 1px solid #121212;
+        }
+        .border-b-brutal {
+            border-bottom: 1px solid #121212;
+        }
+        .border-r-brutal {
+            border-right: 1px solid #121212;
+        }
+
+        /* Checkbox Styling */
+        .checkbox-wrapper {
+            position: relative;
+        }
+        .checkbox-wrapper input:checked + div {
+            background-color: #FF3D00;
+            color: white;
+            border-color: #121212;
+        }
+        /* Custom styles for Enterprise Dark Theme Checkboxes */
+        .checkbox-wrapper.enterprise input:checked + div {
+            background-color: #F5F5F0; /* Cream background when checked in dark mode */
+            color: #121212;
+            border-color: #F5F5F0;
+        }
+        .checkbox-wrapper.enterprise input:checked + div .text-gray-400 {
+            color: #121212 !important;
+        }
+
+        .checkbox-wrapper input:checked + div .text-zine-orange {
+            color: #FFFFFF !important;
+        }
+        .checkbox-wrapper input:checked + div .bg-zine-orange {
+            background-color: #FFFFFF !important;
+        }
+        .checkbox-wrapper input:checked + div .text-gray-500,
+        .checkbox-wrapper input:checked + div .text-gray-600,
+        .checkbox-wrapper input:checked + div .text-gray-700 {
+            color: #F5F5F0 !important;
+        }
+        .checkbox-wrapper input:checked + div::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 12px;
+            height: 12px;
+            background-color: #121212; 
+        }
+
+        /* Buttons */
+        .btn-zine {
+            background: #121212;
+            color: white;
+            border: 1px solid #121212;
+            border-radius: 0;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+        .btn-zine:hover {
+            background: #FF3D00;
+            color: white;
+            border-color: #121212;
+        }
+        
+        .btn-outline-zine {
+            background: transparent;
+            color: #121212;
+            border: 1px solid #121212;
+            border-radius: 0;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .btn-outline-zine:hover {
+            background: #FF3D00;
+            color: white;
+            border-color: #121212;
+        }
+
+        /* Logo Text */
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F0;
+            border-left: 1px solid #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF3D00;
+            border: 1px solid #121212;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+
+        /* Input Number Styling */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Marquee -->
+    <div class="bg-zine-black text-white py-2 overflow-hidden border-b-brutal">
+        <div class="whitespace-nowrap inline-block animate-marquee font-mono text-xs uppercase font-bold">
+            <!-- VỊ TRÍ 2: Đổi tên ở dòng chữ chạy -->
+            <span class="mx-4">● NEWSTALGIA STUDIO</span>
+            <span class="mx-4">● BRANDING & PACKAGING</span>
+            <span class="mx-4">● EST. 2025</span>
+            <span class="mx-4">● CONTACT FOR QUOTE</span>
+            <span class="mx-4">● NEWSTALGIA STUDIO</span>
+            <span class="mx-4">● BRANDING & PACKAGING</span>
+            <span class="mx-4">● EST. 2025</span>
+            <span class="mx-4">● CONTACT FOR QUOTE</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-zine-bg border-b-brutal">
+        <div class="max-w-7xl mx-auto border-l-brutal border-r-brutal">
+            <div class="flex flex-col md:flex-row">
+                
+                <!-- Logo Area -->
+                <div class="p-4 md:w-1/4 border-b-brutal md:border-b-0 md:border-r-brutal flex justify-between items-center bg-zine-orange">
+                    <a href="#" class="logo-text text-3xl md:text-4xl text-white block">
+                        <!-- VỊ TRÍ 3: Đổi Logo chính trên Menu -->
+                        NEW<br><span class="text-zine-black">STALGIA.</span>
+                    </a>
+                    <button class="md:hidden text-white"><i class="fas fa-bars text-2xl"></i></button>
+                </div>
+
+                <!-- Menu Links -->
+                <div class="hidden md:flex flex-1 justify-between items-center bg-zine-bg">
+                    <div class="flex h-full">
+                        <a href="#goi-co-ban" class="px-6 border-r-brutal h-full flex items-center hover:bg-zine-black hover:text-white transition font-bold text-xs uppercase tracking-wide font-mono" data-i18n="nav_basic">Basic Pack</a>
+                        <a href="#goi-doanh-nghiep" class="px-6 border-r-brutal h-full flex items-center hover:bg-zine-black hover:text-white transition font-bold text-xs uppercase tracking-wide font-mono" data-i18n="nav_enterprise">Enterprise</a>
+                        <a href="#quy-trinh" class="px-6 border-r-brutal h-full flex items-center hover:bg-zine-black hover:text-white transition font-bold text-xs uppercase tracking-wide font-mono" data-i18n="nav_process">Process</a>
+                    </div>
+                    
+                    <div class="flex items-center pr-6 space-x-4">
+                        <button onclick="toggleLanguage()" class="font-mono text-xs font-bold border-b-2 border-zine-orange hover:bg-zine-orange hover:text-white px-1">
+                            <span id="lang-text">EN</span>
+                        </button>
+                        <a href="https://zalo.me/0984078251" target="_blank" class="font-bold text-xs uppercase hover:text-zine-orange flex items-center font-mono">
+                            <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span> <span data-i18n="contact_zalo">Zalo Chat</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-zine-bg border-b-brutal">
+        <div class="max-w-7xl mx-auto border-l-brutal border-r-brutal grid grid-cols-1 md:grid-cols-2">
+            <div class="p-8 md:p-12 border-b-brutal md:border-b-0 md:border-r-brutal flex flex-col justify-center">
+                <h1 class="text-6xl md:text-8xl font-display leading-none mb-6">
+                    BRAND<br>
+                    <span class="text-zine-orange">WITH</span><br>
+                    SOUL.
+                </h1>
+                <p class="font-mono text-sm max-w-sm mb-8 text-gray-600 font-medium">
+                    // We craft timeless visual identities & packaging for modern brands. Based in Saigon.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#goi-co-ban" class="btn-zine px-8 py-4 text-sm font-mono" data-i18n="hero_btn_basic">Start Basic</a>
+                    <a href="#goi-doanh-nghiep" class="btn-outline-zine px-8 py-4 text-sm font-mono" data-i18n="hero_btn_advanced">Calculator</a>
+                </div>
+            </div>
+            <!-- Updated Hero Image Block -->
+            <div class="relative min-h-[400px] border-b-brutal md:border-b-0 overflow-hidden">
+                <!-- Replaced with "Dynamic Teamwork" Image from Unsplash -->
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Dynamic Creative Team Working" class="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                <!-- Overlay for better text readability/style -->
+                <div class="absolute inset-0 bg-zine-black bg-opacity-10 mix-blend-multiply"></div>
+                <div class="absolute bottom-4 left-4 bg-zine-orange text-white px-2 py-1 font-mono text-xs font-bold z-10">
+                    FIG. 01 — DYNAMIC TEAMWORK (SOURCE: UNSPLASH)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Calculator -->
+    <section id="tinh-gia" class="bg-zine-bg">
+        <div class="max-w-7xl mx-auto border-l-brutal border-r-brutal">
+            <div class="bg-zine-black text-white p-4 flex justify-between items-center">
+                <h2 class="text-xl font-display" data-i18n="calc_title">Price Menu</h2>
+                <span class="font-mono text-xs text-zine-orange font-bold">/// SELECT ITEMS</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3">
+                <div class="lg:col-span-2">
+                    
+                    <!-- LOGO PACKAGE ROW -->
+                    <div id="goi-logo" class="border-b-brutal p-6">
+                        <div class="flex justify-between items-end mb-4">
+                            <div>
+                                <span class="bg-gray-200 text-xs font-mono font-bold px-1">PKG-01</span>
+                                <h3 class="text-2xl font-display mt-1" data-i18n="pkg_logo_title">Logo Standard</h3>
+                            </div>
+                            <span class="font-display text-xl md:text-2xl text-zine-orange whitespace-nowrap" data-i18n="price_12m">12.000.000 VNĐ</span>
+                        </div>
+                        
+                        <label class="checkbox-wrapper cursor-pointer block">
+                            <input type="checkbox" class="sr-only service-checkbox" data-price="12000000" data-time="7" data-name="Gói Logo (Standard)" data-name-en="Logo Package">
+                            <div class="border-brutal p-5 bg-white hover:bg-gray-50 transition">
+                                <p class="text-sm font-bold uppercase mb-2 font-mono" data-i18n="pkg_logo_item">Design Only</p>
+                                <ul class="list-disc list-inside font-mono text-xs text-gray-600 space-y-1 font-medium">
+                                    <li data-i18n="pkg_logo_detail1">02 Logo Options</li>
+                                    <li data-i18n="pkg_logo_detail2">Source Files (AI, PDF)</li>
+                                </ul>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- STARTER PACKAGE ROW (HIGHLIGHTED) -->
+                    <div id="goi-co-ban" class="border-b-brutal p-6 bg-white relative overflow-hidden">
+                        <div class="absolute -right-8 -top-8 bg-zine-orange w-24 h-24 rotate-45 z-0"></div>
+                        
+                        <div class="flex justify-between items-end mb-6 relative z-10">
+                            <div>
+                                <span class="bg-zine-orange text-white text-xs font-mono font-bold px-2 py-1 shadow-sm">PKG-02 / POPULAR</span>
+                                <h3 class="text-3xl font-display mt-2" data-i18n="pkg_starter_title">Starter Pack</h3>
+                            </div>
+                            <span class="font-display text-2xl md:text-4xl text-zine-orange whitespace-nowrap" data-i18n="price_30m">30.000.000 VNĐ</span>
+                        </div>
+
+                        <label class="checkbox-wrapper cursor-pointer block relative z-10">
+                            <input type="checkbox" class="sr-only service-checkbox" data-price="30000000" data-time="30" data-name="Gói Cơ Bản (Starter)" data-name-en="Basic Package">
+                            <div class="border-brutal border-2 p-6 bg-zine-bg hover:border-zine-orange transition">
+                                <p class="font-bold border-b-brutal pb-2 mb-3 uppercase text-sm font-mono" data-i18n="pkg_starter_full">Full Branding Service</p>
+                                <div class="grid grid-cols-2 gap-4 font-mono text-xs font-medium">
+                                    <ul class="space-y-2">
+                                        <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-zine-orange mr-2"></span> <span data-i18n="starter_d1">Logo (2 Opts)</span></li>
+                                        <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-zine-orange mr-2"></span> <span data-i18n="starter_d2">Color & Typography</span></li>
+                                        <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-zine-orange mr-2"></span> <span data-i18n="starter_d3">Stationery</span></li>
+                                    </ul>
+                                    <ul class="space-y-2">
+                                        <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-zine-orange mr-2"></span> <span data-i18n="starter_d4">Social Media Kit</span></li>
+                                        <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-zine-orange mr-2"></span> <span data-i18n="starter_d5">Brand Guidelines</span></li>
+                                        <li class="flex items-center"><span class="w-2 h-2 rounded-full bg-zine-orange mr-2"></span> <span data-i18n="starter_d6">Source Files</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- ENTERPRISE PACKAGE ROW (NEW) -->
+                    <div id="goi-doanh-nghiep" class="border-b-brutal bg-zine-black text-white p-6 relative">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 relative z-10 border-b border-gray-700 pb-4">
+                            <div>
+                                <span class="bg-white text-zine-black text-xs font-mono font-bold px-2 py-1 shadow-sm">PKG-03 / PREMIUM</span>
+                                <h3 class="text-3xl font-display mt-2" data-i18n="pkg_ent_title">Enterprise Pack</h3>
+                                <p class="text-xs text-gray-400 mt-1 font-mono max-w-md" data-i18n="pkg_ent_desc">Giải pháp toàn diện cho F&B, Fashion & Startups mở rộng.</p>
+                            </div>
+                            <div class="text-right mt-4 md:mt-0">
+                                <span class="text-xs font-mono text-gray-400 block mb-1">BASE PRICE</span>
+                                <span class="font-display text-3xl md:text-5xl text-white whitespace-nowrap" data-i18n="price_70m">70.000.000 VNĐ</span>
+                            </div>
+                        </div>
+
+                        <!-- 1. Core Identity (Base) -->
+                        <div class="mb-6">
+                            <label class="checkbox-wrapper enterprise cursor-pointer block">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="70000000" data-time="45" data-name="Gói Doanh Nghiệp (Core ID)" data-name-en="Enterprise (Core ID)">
+                                <div class="border border-gray-600 p-5 bg-gray-900 hover:border-white transition">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <p class="font-bold uppercase text-sm font-mono text-white" data-i18n="ent_item1_title">1. Bộ Nhận Diện Thương Hiệu</p>
+                                        <span class="text-xs font-mono text-gray-400" data-i18n="included_70m">Đã bao gồm (70M)</span>
+                                    </div>
+                                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 font-mono text-xs font-medium text-gray-300">
+                                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-white mr-2"></span>Logo Chính & Phụ (2 Concept)</li>
+                                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-white mr-2"></span>Bộ Màu & Typography</li>
+                                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-white mr-2"></span>Visual Key & Họa Tiết</li>
+                                        <li class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-white mr-2"></span>Mockup Tổng Thể</li>
+                                        <!-- Added Logo Motion Item -->
+                                        <li class="flex items-center text-zine-orange"><span class="w-1.5 h-1.5 rounded-full bg-zine-orange mr-2"></span><span data-i18n="item_logo_motion_core">Logo Motion (Intro/Loop)</span></li>
+                                    </ul>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Add-ons Grid -->
+                        <h4 class="font-display text-sm text-gray-500 mb-3 uppercase" data-i18n="ent_addons_title">Tùy Chọn Mở Rộng (Add-ons)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- 2. Application -->
+                            <label class="checkbox-wrapper enterprise cursor-pointer block">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="20000000" data-time="10" data-name="Ứng Dụng Thương Hiệu" data-name-en="Brand Application">
+                                <div class="border border-gray-700 p-3 hover:bg-gray-800 transition h-full flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="font-bold text-xs uppercase">2. Ứng Dụng (App)</span>
+                                            <span class="font-mono text-xs font-bold text-white">+ 20.000.000</span>
+                                        </div>
+                                        <p class="text-[10px] text-gray-400 mb-2">Văn phòng, Bao bì, Social, Bảng hiệu...</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                             <!-- 3. Guideline -->
+                             <label class="checkbox-wrapper enterprise cursor-pointer block">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="15000000" data-time="7" data-name="Tài Liệu Guideline" data-name-en="Brand Guideline">
+                                <div class="border border-gray-700 p-3 hover:bg-gray-800 transition h-full flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="font-bold text-xs uppercase">3. Guideline</span>
+                                            <span class="font-mono text-xs font-bold text-white">+ 15.000.000</span>
+                                        </div>
+                                        <p class="text-[10px] text-gray-400 mb-2">Quy chuẩn Logo, Màu sắc, Font, Bố cục...</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- 4. Website -->
+                            <label class="checkbox-wrapper enterprise cursor-pointer block">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="20000000" data-time="15" data-name="Website UI/UX" data-name-en="Website UI/UX">
+                                <div class="border border-gray-700 p-3 hover:bg-gray-800 transition h-full flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="font-bold text-xs uppercase">4. Website</span>
+                                            <span class="font-mono text-xs font-bold text-white">+ 20.000.000</span>
+                                        </div>
+                                        <p class="text-[10px] text-gray-400 mb-2">Thiết kế UI/UX độc quyền.</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- 5. Motion (Updated Description since Logo Motion is now core) -->
+                            <label class="checkbox-wrapper enterprise cursor-pointer block">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="15000000" data-time="10" data-name="Social Motion Campaign" data-name-en="Social Motion Campaign">
+                                <div class="border border-gray-700 p-3 hover:bg-gray-800 transition h-full flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="font-bold text-xs uppercase">5. Motion (Social)</span>
+                                            <span class="font-mono text-xs font-bold text-white">+ 15.000.000</span>
+                                        </div>
+                                        <p class="text-[10px] text-gray-400 mb-2">3-5 Video Social (Reels/TikTok).</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                             <!-- 6. Mascot -->
+                             <label class="checkbox-wrapper enterprise cursor-pointer block md:col-span-2">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="20000000" data-time="14" data-name="Thiết Kế Mascot" data-name-en="Mascot Design">
+                                <div class="border border-gray-700 p-3 hover:bg-gray-800 transition flex justify-between items-center">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold text-xs uppercase">6. Mascot</span>
+                                            <p class="text-[10px] text-gray-400">2D Mascot (3 views, 9 poses).</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-mono text-xs font-bold text-white">+ 20.000.000</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <!-- A LA CARTE HEADER -->
+                    <div class="bg-gray-200 border-b-brutal p-2 text-center">
+                        <span class="font-mono text-xs font-bold uppercase" data-i18n="divider_or">/// A LA CARTE OPTIONS ///</span>
+                    </div>
+
+                    <!-- GRID OPTIONS -->
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <!-- Col 1 -->
+                        <div class="border-b-brutal md:border-r-brutal p-6">
+                            <h4 class="font-display text-lg mb-4 text-zine-orange">1. Branding (Single)</h4>
+                            <div class="space-y-3">
+                                <!-- Removed Duplicate Enterprise Items from here to keep it clean -->
+                                <label class="checkbox-wrapper cursor-pointer block">
+                                    <input type="checkbox" class="sr-only service-checkbox" data-price="3000000" data-time="5" data-name="Logo Intro (Basic)" data-name-en="Logo Intro">
+                                    <div class="border-brutal p-3 bg-white hover:bg-gray-50 flex justify-between items-center">
+                                        <span class="text-xs font-bold uppercase">Logo Intro</span>
+                                        <span class="font-mono text-[10px] font-bold" data-i18n="price_3m">3.000.000+ VNĐ</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Col 2: Typo -->
+                        <div class="p-6 border-b-brutal">
+                            <h4 class="font-display text-lg mb-4 text-zine-orange">2. Type</h4>
+                            <label class="checkbox-wrapper cursor-pointer block mb-3">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="30000000" data-time="20" data-name="Font Design" data-name-en="Font Design">
+                                <div class="border-brutal p-3 bg-white hover:bg-gray-50 flex justify-between items-center">
+                                    <span class="text-xs font-bold uppercase" data-i18n="item_font_base">Standard Font</span>
+                                    <span class="font-mono text-[10px] font-bold" data-i18n="price_30m_sm">30.000.000 VNĐ</span>
+                                </div>
+                            </label>
+                            <div class="flex items-center justify-between border-brutal p-2 bg-gray-100">
+                                <span class="text-[10px] font-bold uppercase ml-1" data-i18n="item_font_weight">Extra Weight</span>
+                                <div class="flex items-center">
+                                    <button onclick="adjustQty('font-weight-qty', -1)" class="w-6 h-6 bg-white border-brutal hover:bg-black hover:text-white font-mono text-xs font-bold">-</button>
+                                    <input type="number" id="font-weight-qty" value="0" class="w-8 text-center bg-transparent font-mono text-xs font-bold" data-price="8000000" data-name="Weight" data-name-en="Weight">
+                                    <button onclick="adjustQty('font-weight-qty', 1)" class="w-6 h-6 bg-white border-brutal hover:bg-black hover:text-white font-mono text-xs font-bold">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Col 3: Visual -->
+                        <div class="border-b-brutal md:border-b-0 md:border-r-brutal p-6">
+                            <h4 class="font-display text-lg mb-4 text-zine-orange">3. Visual</h4>
+                            <div class="space-y-3">
+                                <label class="checkbox-wrapper cursor-pointer block">
+                                    <input type="checkbox" class="sr-only service-checkbox" data-price="10000000" data-time="7" data-name="Illustration" data-name-en="Illustration">
+                                    <div class="border-brutal p-3 bg-white hover:bg-gray-50 flex justify-between items-center">
+                                        <span class="text-xs font-bold uppercase" data-i18n="item_illus">Illustration</span>
+                                        <span class="font-mono text-[10px] font-bold" data-i18n="price_10m_plus">10.000.000+ VNĐ</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Col 4: Animation -->
+                         <div class="p-6">
+                            <h4 class="font-display text-lg mb-4 text-zine-orange">4. Animation</h4>
+                            <div class="space-y-3">
+                                <label class="checkbox-wrapper cursor-pointer block">
+                                    <input type="checkbox" class="sr-only service-checkbox" data-price="20000000" data-time="14" data-name="Animation Video" data-name-en="Animation">
+                                    <div class="border-brutal p-3 bg-white hover:bg-gray-50 flex justify-between items-center">
+                                        <span class="text-xs font-bold uppercase">Video Campaign</span>
+                                        <span class="font-mono text-[10px] font-bold" data-i18n="price_20m_plus">20.000.000+ VNĐ</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Width: Photo & Pack -->
+                    <div class="border-t-brutal grid grid-cols-1 md:grid-cols-2">
+                        <!-- Photo -->
+                        <div class="p-6 border-b-brutal md:border-b-0 md:border-r-brutal">
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-display text-lg text-zine-orange">5. Photo</h4>
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <label class="checkbox-wrapper cursor-pointer block mb-3">
+                                <input type="checkbox" class="sr-only service-checkbox" data-price="12000000" data-time="5" data-name="Concept Photo" data-name-en="Concept Photo">
+                                <div class="border-brutal p-3 bg-white hover:bg-gray-50 flex justify-between items-center">
+                                    <span class="text-xs font-bold uppercase" data-i18n="item_concept_photo">Campaign</span>
+                                    <span class="font-mono text-[10px] font-bold" data-i18n="price_12m_plus">12.000.000+ VNĐ</span>
+                                </div>
+                            </label>
+                            <div class="border-brutal p-3 bg-gray-50">
+                                <div class="flex justify-between mb-2 border-b border-black pb-1">
+                                    <span class="text-xs font-bold uppercase">E-com</span>
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="checkbox" class="service-checkbox w-3 h-3 text-black rounded-none border-black focus:ring-0" data-price="4000000" data-time="0" data-name="Setup" data-name-en="Setup">
+                                        <span class="ml-1 text-[10px] font-mono font-bold" data-i18n="item_setup_fee">SETUP (4.000.000 VNĐ)</span>
+                                    </label>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] font-mono font-bold" data-i18n="photo_qty_label">SL (300K/Góc)</span>
+                                    <div class="flex items-center border-brutal bg-white">
+                                        <button onclick="adjustQty('photo-qty', -1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">-</button>
+                                        <input type="number" id="photo-qty" value="0" class="w-8 text-center font-mono text-xs font-bold" data-price="300000" data-name="Photo" data-name-en="Photo">
+                                        <button onclick="adjustQty('photo-qty', 1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pack -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-display text-lg text-zine-orange">6. Pack</h4>
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center border-b border-gray-300 pb-1">
+                                    <span class="text-xs font-bold uppercase" data-i18n="item_pack_std">Standard</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-[10px] text-gray-500 font-bold" data-i18n="price_12m_sm">12.000.000 VNĐ</span>
+                                        <div class="flex items-center border-brutal bg-white">
+                                            <button onclick="adjustQty('pkg-std', -1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">-</button>
+                                            <input type="number" id="pkg-std" value="0" class="w-8 text-center font-mono text-xs font-bold" data-price="12000000" data-name="Pack Std" data-name-en="Pack Std">
+                                            <button onclick="adjustQty('pkg-std', 1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-gray-300 pb-1">
+                                    <span class="text-xs font-bold uppercase" data-i18n="item_pack_sig">Signature</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-[10px] text-gray-500 font-bold" data-i18n="price_15m_sm">15.000.000 VNĐ</span>
+                                        <div class="flex items-center border-brutal bg-white">
+                                            <button onclick="adjustQty('pkg-sig', -1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">-</button>
+                                            <input type="number" id="pkg-sig" value="0" class="w-8 text-center font-mono text-xs font-bold" data-price="15000000" data-name="Pack Sig" data-name-en="Pack Sig">
+                                            <button onclick="adjustQty('pkg-sig', 1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold uppercase" data-i18n="item_pack_sea">Seasonal</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-[10px] text-gray-500 font-bold" data-i18n="price_30m_sm">30.000.000 VNĐ</span>
+                                        <div class="flex items-center border-brutal bg-white">
+                                            <button onclick="adjustQty('pkg-sea', -1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">-</button>
+                                            <input type="number" id="pkg-sea" value="0" class="w-8 text-center font-mono text-xs font-bold" data-price="30000000" data-name="Pack Sea" data-name-en="Pack Sea">
+                                            <button onclick="adjustQty('pkg-sea', 1)" class="w-5 h-5 hover:bg-black hover:text-white font-mono text-xs font-bold">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receipt Summary (Right) -->
+                <div class="lg:col-span-1 lg:border-l-brutal bg-white relative">
+                    <div class="sticky top-20 p-6">
+                        <div class="border-brutal p-4 shadow-[4px_4px_0px_0px_#121212]">
+                            <h3 class="text-2xl font-display mb-4 border-b-brutal pb-2 text-center" data-i18n="estimate_title">HÓA ĐƠN</h3>
+                            
+                            <div class="mb-4 font-mono text-xs space-y-1 font-bold">
+                                <div class="flex justify-between"><span>DATE:</span> <span id="current-date">--/--/--</span></div>
+                                <div class="flex justify-between"><span>TIME:</span> <span id="total-days">0 Days</span></div>
+                            </div>
+
+                            <div id="selected-items" class="min-h-[100px] text-xs font-mono space-y-2 mb-4 border-b-brutal border-dashed pb-4 font-medium">
+                                <p class="text-center text-gray-400 italic" data-i18n="empty_cart">Chưa chọn dịch vụ.</p>
+                            </div>
+
+                            <div class="flex justify-between items-center font-display text-xl mb-1">
+                                <span data-i18n="label_total_price">TỔNG</span>
+                                <span class="text-zine-orange" id="total-price">0 VNĐ</span>
+                            </div>
+                            <p class="text-[10px] font-mono text-right text-gray-500 mb-6 font-bold" data-i18n="note_vat">* Chưa bao gồm VAT</p>
+
+                            <button onclick="copyQuote()" class="w-full btn-zine py-3 text-lg font-bold" data-i18n="btn_copy">SAO CHÉP BÁO GIÁ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="quy-trinh" class="py-12 bg-zine-bg border-b-brutal">
+        <div class="max-w-7xl mx-auto border-l-brutal border-r-brutal">
+            <div class="p-6 border-b-brutal">
+                <h2 class="text-4xl font-display" data-i18n="process_title">QUY TRÌNH</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4">
+                <div class="p-6 border-b-brutal md:border-b-0 md:border-r-brutal bg-white hover:bg-zine-orange hover:text-white transition group">
+                    <span class="font-mono text-xs border border-black px-1 group-hover:border-white group-hover:text-white font-bold">01</span>
+                    <h3 class="text-xl font-display mt-4 mb-2" data-i18n="p1_title">Nghiên cứu</h3>
+                    <p class="text-xs font-mono opacity-80 font-medium" data-i18n="p1_time">7-10 Ngày</p>
+                    <p class="text-sm mt-2" data-i18n="p1_desc">Moodboard & Định hướng.</p>
+                </div>
+                 <div class="p-6 border-b-brutal md:border-b-0 md:border-r-brutal bg-white hover:bg-zine-orange hover:text-white transition group">
+                    <span class="font-mono text-xs border border-black px-1 group-hover:border-white group-hover:text-white font-bold">02</span>
+                    <h3 class="text-xl font-display mt-4 mb-2" data-i18n="p2_title">Thiết kế</h3>
+                    <p class="text-xs font-mono opacity-80 font-medium" data-i18n="p2_time">10-15 Ngày</p>
+                    <p class="text-sm mt-2" data-i18n="p2_desc">Logo & Hệ thống visual.</p>
+                </div>
+                 <div class="p-6 border-b-brutal md:border-b-0 md:border-r-brutal bg-white hover:bg-zine-orange hover:text-white transition group">
+                    <span class="font-mono text-xs border border-black px-1 group-hover:border-white group-hover:text-white font-bold">03</span>
+                    <h3 class="text-xl font-display mt-4 mb-2" data-i18n="p3_title">Triển khai</h3>
+                    <p class="text-xs font-mono opacity-80 font-medium" data-i18n="p3_time">10-15 Ngày</p>
+                    <p class="text-sm mt-2" data-i18n="p3_desc">Ấn phẩm & Bao bì.</p>
+                </div>
+                 <div class="p-6 bg-white hover:bg-zine-orange hover:text-white transition group">
+                    <span class="font-mono text-xs border border-black px-1 group-hover:border-white group-hover:text-white font-bold">04</span>
+                    <h3 class="text-xl font-display mt-4 mb-2" data-i18n="p5_title">Bàn giao</h3>
+                    <p class="text-xs font-mono opacity-80 font-medium" data-i18n="p5_time">5-7 Ngày</p>
+                    <p class="text-sm mt-2" data-i18n="p5_desc">File gốc & Guideline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Terms -->
+    <section id="thanh-toan" class="py-12 bg-zine-black text-white">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <h2 class="text-3xl font-display mb-8 text-zine-orange" data-i18n="payment_title">THANH TOÁN</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="border border-white p-6 relative">
+                    <div class="text-4xl font-display text-zine-orange mb-2">50%</div>
+                    <h3 class="font-bold uppercase text-sm mb-2" data-i18n="pay1_title">Đặt cọc</h3>
+                    <p class="text-xs text-gray-400 font-mono font-medium" data-i18n="pay1_desc">Ngay khi ký HĐ.</p>
+                </div>
+                <div class="border border-white p-6 relative">
+                    <div class="text-4xl font-display text-white mb-2">30%</div>
+                    <h3 class="font-bold uppercase text-sm mb-2" data-i18n="pay2_title">Triển khai</h3>
+                    <p class="text-xs text-gray-400 font-mono font-medium" data-i18n="pay2_desc">Sau khi duyệt Logo.</p>
+                </div>
+                <div class="border border-white p-6 relative">
+                    <div class="text-4xl font-display text-white mb-2">20%</div>
+                    <h3 class="font-bold uppercase text-sm mb-2" data-i18n="pay3_title">Tất toán</h3>
+                    <p class="text-xs text-gray-400 font-mono font-medium" data-i18n="pay3_desc">Trước khi bàn giao.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zine-bg py-8 border-t-brutal">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <!-- VỊ TRÍ 4: Đổi tên ở chân trang -->
+                <span class="font-display text-xl font-bold">NEWSTALGIA STUDIO.</span>
+                <p class="text-[10px] font-mono mt-1 font-bold">© 2025. ALL RIGHTS RESERVED.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="font-bold text-xs uppercase hover:underline">Instagram</a>
+                <a href="#" class="font-bold text-xs uppercase hover:underline">Facebook</a>
+                <a href="mailto:wearenewstalgia@gmail.com" class="font-bold text-xs uppercase hover:underline">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const date = new Date();
+        document.getElementById('current-date').innerText = `${date.getDate()}/${date.getMonth()+1}/${date.getFullYear().toString().substr(-2)}`;
+
+        const translations = {
+            vi: {
+                nav_basic: "Gói Cơ Bản",
+                nav_enterprise: "Gói Doanh Nghiệp",
+                nav_process: "Quy Trình",
+                nav_payment: "Thanh Toán",
+                contact_zalo: "Liên hệ Zalo",
+                hero_btn_basic: "Xem Gói Cơ Bản",
+                hero_btn_advanced: "Tùy chọn nâng cao",
+                calc_title: "Bảng Tính Giá (Menu)",
+                pkg_logo_title: "GÓI LOGO (STANDARD)",
+                pkg_logo_item: "Thiết kế Logo & Bàn giao",
+                pkg_logo_detail1: "02 Option Logo (Chọn 1).",
+                pkg_logo_detail2: "File gốc (AI, PDF, PNG).",
+                pkg_starter_title: "GÓI CƠ BẢN (STARTER)",
+                pkg_starter_full: "Trọn gói dịch vụ",
+                starter_d1: "Logo: 02 Option",
+                starter_d2: "Màu & Font",
+                starter_d3: "Văn phòng (Namecard...)",
+                starter_d4: "Social Media Kit",
+                starter_d5: "Guideline cơ bản",
+                starter_d6: "File gốc đầy đủ",
+                pkg_ent_title: "Gói Doanh Nghiệp",
+                pkg_ent_desc: "Giải pháp toàn diện cho F&B, Fashion & Startups mở rộng.",
+                ent_item1_title: "1. Bộ Nhận Diện Thương Hiệu",
+                included_70m: "Đã bao gồm (70M)",
+                item_logo_motion_core: "Logo Motion (Intro/Loop)",
+                ent_addons_title: "Tùy Chọn Mở Rộng (Add-ons)",
+                divider_or: "/// TÙY CHỌN RIÊNG LẺ ///",
+                item_core_id: "Core Identity (Adv)",
+                desc_core_id: "Logo, Color, Font, Visual Key, Mockup.",
+                item_app_sys: "Hệ thống ứng dụng",
+                item_guide: "Full Guideline",
+                item_mascot: "Mascot Design",
+                item_illus: "Vẽ Minh Họa",
+                item_icon: "Thiết kế Icon Set",
+                item_font_base: "Standard Font",
+                item_font_weight: "Extra Weight",
+                item_concept_photo: "Campaign Concept",
+                desc_concept_photo: "Setup & Direction required.",
+                item_ecom_photo: "E-commerce Photo",
+                item_setup_fee: "Phí Setup (4.000.000 VNĐ)",
+                photo_qty_label: "SL (300k/góc)",
+                item_pack_std: "Standard Pack",
+                item_pack_sig: "Signature Pack",
+                item_pack_sea: "Seasonal Pack",
+                estimate_title: "HÓA ĐƠN",
+                empty_cart: "Chưa chọn dịch vụ.",
+                label_total_time: "THỜI GIAN:",
+                label_total_price: "TỔNG:",
+                note_vat: "* Chưa bao gồm VAT",
+                btn_copy: "SAO CHÉP BÁO GIÁ",
+                process_title: "QUY TRÌNH",
+                p1_title: "Nghiên cứu",
+                p1_time: "7-10 Ngày",
+                p1_desc: "Moodboard & Định hướng.",
+                p2_title: "Thiết kế",
+                p2_time: "10-15 Ngày",
+                p2_desc: "Logo & Hệ thống visual.",
+                p3_title: "Triển khai",
+                p3_time: "10-15 Ngày",
+                p3_desc: "Ấn phẩm & Bao bì.",
+                p5_title: "Bàn giao",
+                p5_time: "5-7 Ngày",
+                p5_desc: "File gốc & Guideline.",
+                payment_title: "THANH TOÁN",
+                pay1_title: "Đặt cọc",
+                pay1_desc: "Ngay khi ký HĐ.",
+                pay2_title: "Triển khai",
+                pay2_desc: "Sau khi duyệt Logo.",
+                pay3_title: "Tất toán",
+                pay3_desc: "Trước khi bàn giao.",
+                price_12m: "12.000.000 VNĐ",
+                price_30m: "30.000.000 VNĐ",
+                price_70m: "70.000.000 VNĐ",
+                price_50m: "50.000.000 VNĐ",
+                price_20m: "20.000.000 VNĐ",
+                price_3m: "3.000.000+ VNĐ",
+                price_20m_plus: "20.000.000+ VNĐ",
+                price_10m_plus: "10.000.000+ VNĐ",
+                price_30m_sm: "30.000.000 VNĐ",
+                price_12m_plus: "12.000.000+ VNĐ",
+                price_12m_sm: "12.000.000 VNĐ",
+                price_15m_sm: "15.000.000 VNĐ"
+            },
+            en: {
+                nav_basic: "Basic Pack",
+                nav_enterprise: "Enterprise",
+                nav_process: "Process",
+                nav_payment: "Payment",
+                contact_zalo: "Zalo Chat",
+                hero_btn_basic: "Start Basic",
+                hero_btn_advanced: "Calculator",
+                calc_title: "Price Menu",
+                pkg_logo_title: "LOGO STANDARD",
+                pkg_logo_item: "Design Only",
+                pkg_logo_detail1: "02 Logo Options",
+                pkg_logo_detail2: "Source Files (AI, PDF)",
+                pkg_starter_title: "STARTER PACK",
+                pkg_starter_full: "Full Branding Service",
+                starter_d1: "Logo (2 Opts)",
+                starter_d2: "Color & Typography",
+                starter_d3: "Stationery",
+                starter_d4: "Social Media Kit",
+                starter_d5: "Brand Guidelines",
+                starter_d6: "Source Files",
+                pkg_ent_title: "Enterprise Pack",
+                pkg_ent_desc: "Comprehensive solution for F&B, Fashion & Scaling Startups.",
+                ent_item1_title: "1. Brand Identity Core",
+                included_70m: "Included (70M)",
+                item_logo_motion_core: "Logo Motion (Intro/Loop)",
+                ent_addons_title: "Add-ons",
+                divider_or: "/// A LA CARTE OPTIONS ///",
+                item_core_id: "Core ID (Adv)",
+                desc_core_id: "Logo, Color, Font, Visual Key, Mockup.",
+                item_app_sys: "App System",
+                item_guide: "Full Guideline",
+                item_mascot: "Mascot",
+                item_illus: "Illustration",
+                item_icon: "Icon Set",
+                item_font_base: "Standard Font",
+                item_font_weight: "Extra Weight",
+                item_concept_photo: "Campaign",
+                desc_concept_photo: "Setup & Direction.",
+                item_ecom_photo: "E-commerce Photo",
+                item_setup_fee: "Setup Fee (4M VND)",
+                photo_qty_label: "QTY (300K)",
+                item_pack_std: "Standard",
+                item_pack_sig: "Signature",
+                item_pack_sea: "Seasonal",
+                estimate_title: "RECEIPT",
+                empty_cart: "No items added.",
+                label_total_time: "TIME:",
+                label_total_price: "TOTAL:",
+                note_vat: "* Excludes VAT",
+                btn_copy: "PRINT QUOTE",
+                process_title: "WORKFLOW",
+                p1_title: "Research",
+                p1_time: "7-10 Days",
+                p1_desc: "Moodboard & Direction.",
+                p2_title: "Identity",
+                p2_time: "10-15 Days",
+                p2_desc: "Logo & Visual System.",
+                p3_title: "Items",
+                p3_time: "10-15 Days",
+                p3_desc: "Packaging & Stationery.",
+                p5_title: "Delivery",
+                p5_time: "5-7 Days",
+                p5_desc: "Files & Guidelines.",
+                payment_title: "PAYMENT STAGES",
+                pay1_title: "Deposit",
+                pay1_desc: "To start project.",
+                pay2_title: "Mid-Term",
+                pay2_desc: "After concept approved.",
+                pay3_title: "Final",
+                pay3_desc: "Before file handover.",
+                price_12m: "12.000.000 VNĐ",
+                price_30m: "30.000.000 VNĐ",
+                price_70m: "70.000.000 VNĐ",
+                price_50m: "50.000.000 VNĐ",
+                price_20m: "20.000.000 VNĐ",
+                price_3m: "3.000.000+ VNĐ",
+                price_20m_plus: "20.000.000+ VNĐ",
+                price_10m_plus: "10.000.000+ VNĐ",
+                price_30m_sm: "30.000.000 VNĐ",
+                price_12m_plus: "12.000.000+ VNĐ",
+                price_12m_sm: "12.000.000 VNĐ",
+                price_15m_sm: "15.000.000 VNĐ"
+            }
+        };
+
+        let currentLang = 'vi';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            document.getElementById('lang-text').innerText = currentLang.toUpperCase();
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+            calculateTotal();
+        }
+
+        const formatter = new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: 'VND',
+        });
+
+        const checkboxes = document.querySelectorAll('.service-checkbox');
+        const pkgInputs = document.querySelectorAll('.pkg-input');
+        const totalPriceEl = document.getElementById('total-price');
+        const totalDaysEl = document.getElementById('total-days');
+        const selectedItemsEl = document.getElementById('selected-items');
+
+        function calculateTotal() {
+            let total = 0;
+            let itemsHtml = '';
+            let hasSelection = false;
+
+            checkboxes.forEach(cb => {
+                if(cb.checked) {
+                    hasSelection = true;
+                    const price = parseInt(cb.dataset.price);
+                    const name = currentLang === 'vi' ? cb.dataset.name : (cb.dataset.nameEn || cb.dataset.name);
+                    total += price;
+                    
+                    const displayPrice = formatter.format(price).replace('₫', '') + ' VNĐ';
+
+                    itemsHtml += `<div class="flex justify-between border-b border-gray-300 border-dashed pb-1 mb-1">
+                        <span>${name}</span>
+                        <span>${displayPrice}</span>
+                    </div>`;
+                }
+            });
+
+            pkgInputs.forEach(input => {
+                const qty = parseInt(input.value);
+                if(qty > 0) {
+                    hasSelection = true;
+                    const price = parseInt(input.dataset.price);
+                    const subtotal = price * qty;
+                    const name = currentLang === 'vi' ? input.dataset.name : (input.dataset.nameEn || input.dataset.name);
+                    total += subtotal;
+                    
+                    const displayPrice = formatter.format(subtotal).replace('₫', '') + ' VNĐ';
+
+                    itemsHtml += `<div class="flex justify-between border-b border-gray-300 border-dashed pb-1 mb-1">
+                        <span>${name} (x${qty})</span>
+                        <span>${displayPrice}</span>
+                    </div>`;
+                }
+            });
+
+            if (!hasSelection) {
+                selectedItemsEl.innerHTML = `<p class="text-center text-gray-400 italic">${translations[currentLang].empty_cart}</p>`;
+            } else {
+                selectedItemsEl.innerHTML = itemsHtml;
+            }
+
+            const finalPrice = formatter.format(total).replace('₫', '') + ' VNĐ';
+
+            totalPriceEl.innerText = finalPrice;
+            
+            let timeText = currentLang === 'vi' ? "0 Ngày" : "0 Days";
+            if(total > 50000000) {
+                timeText = currentLang === 'vi' ? "> 30 Ngày" : "> 30 Days";
+            } else if (total > 0) {
+                timeText = currentLang === 'vi' ? "15-30 Ngày" : "15-30 Days";
+            }
+            totalDaysEl.innerText = timeText;
+        }
+
+        function adjustQty(id, change) {
+            const input = document.getElementById(id);
+            let val = parseInt(input.value);
+            val += change;
+            if(val < 0) val = 0;
+            input.value = val;
+            calculateTotal();
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
+        pkgInputs.forEach(input => input.addEventListener('input', calculateTotal));
+
+        function copyQuote() {
+            const items = selectedItemsEl.innerText;
+            const total = totalPriceEl.innerText;
+            const quoteTitle = "NEWSTALGIA QUOTE RECEIPT";
+            const dateStr = document.getElementById('current-date').innerText;
+            const textToCopy = `*** ${quoteTitle} ***\nDATE: ${dateStr}\n--------------------------\n${items}\n--------------------------\nTOTAL: ${total}\n(Ref: Website Calculation)`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert(currentLang === 'vi' ? "Đã sao chép hóa đơn!" : "Receipt Copied!");
+            });
+        }
+    </script>
+</body>
+</html>

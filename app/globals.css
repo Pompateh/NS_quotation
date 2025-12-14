@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #F5F5F0;
+  color: #121212;
+  font-size: 14px;
+  font-family: var(--font-inter);
+}
+
+h1, h2, h3, h4, .font-display {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-family: var(--font-oswald);
+}
+
+/* Brutalist Borders */
+.border-brutal {
+  border: 1px solid #121212;
+}
+.border-b-brutal {
+  border-bottom: 1px solid #121212;
+}
+.border-r-brutal {
+  border-right: 1px solid #121212;
+}
+.border-l-brutal {
+  border-left: 1px solid #121212;
+}
+.border-t-brutal {
+  border-top: 1px solid #121212;
+}
+
+/* Checkbox Styling */
+.checkbox-wrapper {
+  position: relative;
+}
+.checkbox-wrapper input:checked + div {
+  background-color: #FF3D00;
+  color: white;
+  border-color: #121212;
+}
+.checkbox-wrapper.enterprise input:checked + div {
+  background-color: #F5F5F0;
+  color: #121212;
+  border-color: #F5F5F0;
+}
+.checkbox-wrapper.enterprise input:checked + div .text-gray-400 {
+  color: #121212 !important;
+}
+.checkbox-wrapper input:checked + div .text-zine-orange {
+  color: #FFFFFF !important;
+}
+.checkbox-wrapper input:checked + div .bg-zine-orange {
+  background-color: #FFFFFF !important;
+}
+.checkbox-wrapper input:checked + div .text-gray-500,
+.checkbox-wrapper input:checked + div .text-gray-600,
+.checkbox-wrapper input:checked + div .text-gray-700 {
+  color: #F5F5F0 !important;
+}
+.checkbox-wrapper input:checked + div::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  background-color: #121212;
+}
+
+/* Buttons */
+.btn-zine {
+  background: #121212;
+  color: white;
+  border: 1px solid #121212;
+  border-radius: 0;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-family: var(--font-inter);
+  font-weight: 700;
+}
+.btn-zine:hover {
+  background: #FF3D00;
+  color: white;
+  border-color: #121212;
+}
+
+.btn-outline-zine {
+  background: transparent;
+  color: #121212;
+  border: 1px solid #121212;
+  border-radius: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.btn-outline-zine:hover {
+  background: #FF3D00;
+  color: white;
+  border-color: #121212;
+}
+
+/* Logo Text */
+.logo-text {
+  font-family: var(--font-oswald);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F5F0;
+  border-left: 1px solid #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF3D00;
+  border: 1px solid #121212;
+}
+
+/* Input Number Styling */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Marquee Animation - True infinite seamless scroll */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50%)); }
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll 20s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-content {
+  display: flex;
+  flex-shrink: 0;
+  padding-right: 0;
+}
